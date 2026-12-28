@@ -14,7 +14,7 @@ def main():
     ap.add_argument("--casos",nargs="+")
     ap.add_argument("--pergunta",help="Pergunta avulsa fictícia, sem gabarito")
     ap.add_argument("--repeticoes",type=int,default=1)
-    ap.add_argument("--condicoes",nargs="+",choices=["sem_rag"],default=["sem_rag"])
+    ap.add_argument("--condicoes",nargs="+",choices=["sem_rag","com_rag"],default=["sem_rag"])
     ap.add_argument("--saida",default="resultados/basico")
     args=ap.parse_args()
     if args.repeticoes<1: ap.error("Repetições devem ser positivas.")
@@ -41,6 +41,15 @@ def main():
     pasta=Path(args.saida)/("exec_"+datetime.datetime.now().strftime("%Y%m%d_%H%M%S")+"_"+uuid.uuid4().hex[:6])
     pasta.mkdir(parents=True)
     arquivo=pasta/"execucoes.jsonl"
+    recuperador=None
+    if "com_rag" in args.condicoes:
+        try:
+            from .rag import Recuperador
+            recuperador=Recuperador()
+        except Exception as e:
+            print("Falha de preparação do RAG:",type(e).__name__)
+            salvar(arquivo,{"data":agora(),"etapa":"indexacao","situacao_final":"erro","erro":type(e).__name__})
+            return 2
     with (pasta/"avaliacao.csv").open("w",encoding="utf-8-sig",newline="") as h:
         w=csv.writer(h,delimiter=";")
         w.writerow(["execucao_id","caso","config","condicao","repeticao","qualidade_0a3","aderencia_0a1","fontes_0a1_ou_NA","recuperacao","causa","observacao"])
@@ -49,10 +58,10 @@ def main():
                 for c in casos:
                     for rep in range(1,args.repeticoes+1):
                         rid=f"{cond}-{conf}-{c['id']}-{rep}"
-                        r=executar(c["pergunta"],prompt,cfg[conf],cond)
+                        r=executar(c["pergunta"],prompt,cfg[conf],cond,recuperador)
                         row={"execucao_id":rid,"data":agora(),"caso":c["id"],"pergunta":c["pergunta"],"config":conf,"condicao":cond,
                              "repeticao":rep,"parametros":cfg[conf],"modelo_solicitado":modelo,"provedor":"NVIDIA NIM","endpoint":endpoint,
-                             "prompt_sha256":hashlib.sha256(prompt.encode()).hexdigest(),**r}
+                             "prompt_sha256":hashlib.sha256(prompt.encode()).hexdigest(),"rag_config":recuperador.cfg if cond=="com_rag" else None,**r}
                         salvar(arquivo,row); w.writerow([rid,c["id"],conf,cond,rep,"","","","","",""]); h.flush()
                         print(rid,"ERRO: "+r["erro"] if r.get("erro") else "OK",flush=True)
                         if args.pergunta is not None and r.get("resposta"): print(r["resposta"])

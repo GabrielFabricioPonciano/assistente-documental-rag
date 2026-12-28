@@ -1,1 +1,2 @@
-# Níveis Básico e Intermediário: Python 3.10+ (biblioteca padrão).
+# Apenas para o RAG (o modo sem RAG utiliza biblioteca padrão).
+sentence-transformers>=3.0,<6

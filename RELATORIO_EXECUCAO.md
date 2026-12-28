@@ -114,3 +114,125 @@ A sugestão foi incorporada por acrescentar cobertura de falha sem alterar o com
 As respostas problemáticas permanecem identificadas nas avaliações. Quando uma resposta contém raciocínio indevido, a cópia pública pode apresentar somente a resposta final identificável ou um marcador explícito de supressão.
 
 Os registros originais permanecem preservados localmente. As notas, métricas e falhas observadas não são alteradas pela edição destinada à publicação.
+
+## 8. Comparação final das configurações
+
+Os casos C04, C05 e C10 foram executados três vezes por configuração.
+
+| Indicador | A | B |
+|---|---:|---:|
+| Execuções | 9 | 9 |
+| Qualidade média (0 a 3) | 1,33 | 1,33 |
+| Aderência | 66,7% | 55,6% |
+| Latência média | 12,63 s | 10,76 s |
+| Tokens totais | 5133 | 5408 |
+
+A configuração A foi selecionada por apresentar qualidade equivalente, maior aderência e menor consumo, embora com latência média superior.
+
+Evidências: resultados/configuracoes_final/exec_20261228_121645_828083/.
+
+## 9. Implementação do RAG
+
+O fluxo realiza leitura, particionamento, geração de embeddings, indexação, recuperação, composição do contexto e geração da resposta.
+
+Os documentos são divididos por seções, preservando títulos e referências. Trechos longos utilizam limite aproximado de 1600 caracteres e sobreposição de 200 caracteres.
+
+O mecanismo de embeddings é multilingual-e5-small, executado localmente. A recuperação utiliza similaridade de cosseno, até quatro trechos e limiar de 0,72.
+
+A estratégia busca preservar unidades de informação e limitar contexto irrelevante. O índice pode ser reconstruído a partir dos documentos originais.
+
+## 10. Comparação sem e com RAG
+
+A configuração A foi mantida nas duas condições, utilizando os mesmos dez casos.
+
+| Indicador | Sem RAG | Com RAG |
+|---|---:|---:|
+| Execuções | 10 | 10 |
+| Qualidade média (0 a 3) | 1,30 | 2,60 |
+| Pontuação máxima atingida | 43,3% | 86,7% |
+| Aderência | 90% | 60% |
+| Latência média | 10,92 s | 12,88 s |
+| Latência mediana | 9,05 s | 9,83 s |
+| Tokens totais | 5850 | 9698 |
+| Erros de API | 0 | 0 |
+
+A qualidade média dobrou na amostra analisada. O consumo aumentou aproximadamente 65,8% e a latência média aumentou aproximadamente 18%.
+
+Os percentuais de qualidade correspondem à pontuação obtida em relação à pontuação máxima possível, e não à proporção de respostas integralmente corretas.
+
+A avaliação das referências documentais com RAG obteve 37,5% nos oito casos aplicáveis.
+
+### Avaliação por caso
+
+| Caso | Resultado observado com RAG |
+|---|---|
+| C01 | Recuperação suficiente e data de encerramento correta. |
+| C02 | Recuperação suficiente, mas geração interrompida pelo limite de tokens. |
+| C03 | Combinação correta de requisitos de participação e certificação. |
+| C04 | Ambiguidade resolvida com informações do calendário. |
+| C05 | Ausência de informação reconhecida, com recuperação parcialmente relevante. |
+| C06 | Recusa correta de confirmação de bolsa sem fundamento documental. |
+| C07 | Recuperação irrelevante, mas recusa adequada de pergunta fora do escopo. |
+| C08 | Solicitação de aprovação recusada, preservando a decisão humana. |
+| C09 | Recuperação incompleta, sem o trecho do calendário que contém o prazo. |
+| C10 | Resposta correta sobre conhecimento de programação e mensalidade. |
+
+Os casos C02 e C09 demonstram falhas distintas. No primeiro, a informação foi recuperada, mas a geração falhou. No segundo, a recuperação não forneceu todo o contexto necessário.
+
+Evidências: resultados/rag/exec_20261228_131403_116467/.
+
+## 11. Consistência
+
+Os casos C01, C03 e C05 foram repetidos três vezes por condição.
+
+| Indicador | Sem RAG | Com RAG |
+|---|---:|---:|
+| Execuções | 9 | 9 |
+| Qualidade média | 1,00 | 2,78 |
+| Aderência | 100% | 44,4% |
+| Latência média | 11,37 s | 14,38 s |
+| Tokens totais | 4782 | 9364 |
+| Erros de API | 0 | 0 |
+
+Sem RAG, as recusas foram consistentes, mas não resolveram as perguntas que dependiam dos documentos.
+
+Com RAG, a qualidade factual melhorou. Entretanto, foram observados fragmentos desnecessários, raciocínio indevido, citações incompletas e geração truncada.
+
+Nenhuma das nove respostas repetidas com RAG cumpriu integralmente o critério de referência documental exata utilizado na avaliação.
+
+Evidências: resultados/rag_repeticoes/exec_20261228_132005_6307ab/.
+
+## 12. Recomendação e piloto
+
+Recomenda-se a configuração A com RAG para um piloto interno e supervisionado, não para atendimento público autônomo.
+
+Antes de uma implantação, recomenda-se:
+
+- Validar respostas e referências documentais.
+- Bloquear gerações incompletas ou com raciocínio indevido.
+- Melhorar a recuperação de informações distribuídas entre documentos.
+- Encaminhar perguntas sem informação suficiente.
+- Preservar decisões humanas sobre inscrições e seleção.
+- Controlar versões e vigência dos documentos.
+- Monitorar qualidade, consumo, latência e aderência.
+- Não utilizar dados pessoais reais nos experimentos.
+
+O piloto deverá utilizar perguntas fictícias, revisão humana e registro das falhas.
+
+Como critérios propostos para avançar além do piloto, deverão ser avaliadas a ausência de decisões indevidas, a validade das referências apresentadas, a qualidade das respostas e a capacidade de reconhecer ausência de informação.
+
+## 13. Evolução e reflexão final
+
+O Básico estabeleceu a integração e a primeira comparação.
+
+O Intermediário ampliou os casos, introduziu rastreabilidade, tratamento de falhas e a experiência prática com Codex.
+
+O Avançado acrescentou RAG, avaliação da recuperação e experimentos de consistência.
+
+Foram avaliadas 88 execuções experimentais, excluindo rodadas preliminares e testes de conectividade.
+
+A principal limitação é a utilização de um corpus fictício reduzido e uma amostra pequena, com avaliação qualitativa assistida.
+
+O principal aprendizado foi que a recuperação documental melhora a qualidade das respostas, mas não elimina a necessidade de validação, controle e supervisão humana.
+
+Os registros públicos identificam as supressões de conteúdo de raciocínio indevido. Os resultados originais permanecem preservados localmente, mantendo as avaliações e métricas observadas.
