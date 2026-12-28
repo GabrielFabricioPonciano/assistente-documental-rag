@@ -1,0 +1,16 @@
+{
+    "A":  {
+              "temperature":  0.2,
+              "top_p":  0.7,
+              "max_tokens":  1024,
+              "reasoning_budget":  256,
+              "stream":  false
+          },
+    "B":  {
+              "temperature":  0.8,
+              "top_p":  0.7,
+              "max_tokens":  1024,
+              "reasoning_budget":  256,
+              "stream":  false
+          }
+}

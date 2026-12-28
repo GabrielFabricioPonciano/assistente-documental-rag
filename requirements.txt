@@ -1,0 +1,1 @@
+# Níveis Básico e Intermediário: Python 3.10+ (biblioteca padrão).

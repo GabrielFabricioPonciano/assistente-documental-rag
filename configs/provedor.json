@@ -1,0 +1,7 @@
+{
+  "provedor": "NVIDIA NIM",
+  "base_url": "https://integrate.api.nvidia.com/v1",
+  "modelo": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "variavel_credencial": "NVIDIA_API_KEY",
+  "documentacao": "https://docs.api.nvidia.com/nim/reference/nvidia-nemotron-3-5-lightning-30b-a3b-infer"
+}

@@ -1,0 +1,2 @@
+# Catálogo do corpus (metadados; não indexado)
+Todos os cinco documentos são **fictícios, próprios e liberados para reprodução neste projeto**. A edição experimental é 2026.1; as datas são parte do cenário histórico fictício, não uma oferta vigente. Origem: arquivos deste repositório, elaborados para o P2. Não há versões concorrentes nem contradições conhecidas após leitura conjunta. Não foram usados dados pessoais. O catálogo não é fonte normativa e fica fora da indexação. Cada seção tem um identificador estável para localizar o texto exato.
