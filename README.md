@@ -67,3 +67,7 @@ Consulte o [relatório de execução](RELATORIO_EXECUCAO.md).
 - p2-basico
 - p2-intermediario
 - p2-avancado
+
+## Vídeo de apresentação
+
+[Assistir à apresentação do projeto](https://www.youtube.com/watch?v=tNe5kdUkLV8)
