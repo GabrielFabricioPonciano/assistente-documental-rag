@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="450" viewBox="0 0 1000 450">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#94A3B8"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="450" rx="16" fill="#101C2D"/>
+
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#F1F5F9">
+    <text x="500" y="43" font-size="25" font-weight="bold">Arquitetura do assistente documental</text>
+
+    <g stroke="#94A3B8" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+      <path d="M190 170 H225"/>
+      <path d="M385 170 H405"/>
+      <path d="M485 125 V105 H590"/>
+      <path d="M485 215 V235 H590"/>
+      <path d="M760 105 H795 V170 H825"/>
+      <path d="M760 235 H795 V170 H825"/>
+      <path d="M900 200 V340 H850"/>
+      <path d="M680 340 H590"/>
+      <path d="M400 340 H310"/>
+    </g>
+
+    <g fill="#203247" stroke="#526780" stroke-width="1.5">
+      <rect x="30" y="140" width="160" height="60" rx="10"/>
+      <rect x="225" y="140" width="160" height="60" rx="10"/>
+      <rect x="590" y="75" width="170" height="60" rx="10"/>
+      <rect x="825" y="140" width="150" height="60" rx="10"/>
+      <rect x="680" y="310" width="170" height="60" rx="10"/>
+      <rect x="400" y="310" width="190" height="60" rx="10"/>
+    </g>
+
+    <polygon points="485,125 565,170 485,215 405,170"
+      fill="#30465D" stroke="#94A3B8" stroke-width="1.5"/>
+
+    <rect x="590" y="205" width="170" height="60" rx="10"
+      fill="#164E4D" stroke="#5EEAD4" stroke-width="1.5"/>
+
+    <rect x="80" y="310" width="230" height="60" rx="10"
+      fill="#164E4D" stroke="#5EEAD4" stroke-width="1.5"/>
+
+    <g font-size="17" font-weight="bold">
+      <text x="110" y="176">Pergunta</text>
+      <text x="305" y="176">Validar entrada</text>
+      <text x="485" y="176">Usar RAG?</text>
+      <text x="675" y="111">Sem consulta</text>
+      <text x="675" y="241">Buscar trechos</text>
+      <text x="900" y="176">Montar prompt</text>
+      <text x="765" y="346">NVIDIA NIM</text>
+      <text x="495" y="346">Validar resposta</text>
+      <text x="195" y="346">Resposta e registros</text>
+    </g>
+
+    <g font-size="14" fill="#CBD5E1">
+      <text x="535" y="93">Sem RAG</text>
+      <text x="535" y="258">Com RAG</text>
+      <text x="500" y="415">As duas condições utilizam o mesmo modelo de linguagem.</text>
+    </g>
+  </g>
+</svg>

@@ -40,17 +40,7 @@ Não foram utilizados dados pessoais reais.
 
 ## Arquitetura
 
-```mermaid
-flowchart TD
-    A[Pergunta] --> B[Validação]
-    B --> C{Condição}
-    C -->|Sem RAG| D[Preparação do prompt]
-    C -->|Com RAG| E[Recuperação documental]
-    E --> D
-    D --> F[NVIDIA NIM]
-    F --> G[Validação da resposta]
-    G --> H[Resposta e registros]
-```
+![Arquitetura do assistente documental](docs/arquitetura.svg)
 
 O RAG utiliza embeddings locais com o modelo `intfloat/multilingual-e5-small`, similaridade de cosseno, até quatro trechos recuperados e limiar de 0,72.
 
